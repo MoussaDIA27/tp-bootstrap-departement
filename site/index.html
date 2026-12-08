@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Département Informatique</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-cpu-fill text-warning me-2"></i>Département Informatique</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto gap-lg-2">
+                    <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#apropos">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#formations">Formations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#actualites">Actualités</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-accent ms-lg-3 mt-2 mt-lg-0">Nous contacter</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Accueil -->
+    <section id="accueil" class="hero">
+        <div class="container position-relative" style="z-index:1">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7 text-center text-lg-start">
+                    <span class="badge rounded-pill px-3 py-2 mb-3"><i class="bi bi-calendar-check me-1"></i> Inscriptions 2026 ouvertes</span>
+                    <h1 class="display-4 fw-bold mb-3">Bienvenue au Département Informatique</h1>
+                    <p class="lead opacity-75 mb-4">Formons les talents du numérique de demain.</p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap">
+                        <a href="#formations" class="btn btn-accent btn-lg px-4">Découvrir nos formations</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg px-4">Nous écrire</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <div class="hero-visuel text-center p-5"><i class="bi bi-laptop"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chiffres clés -->
+    <div class="container chiffres">
+        <div class="bg-white rounded-4 shadow p-4">
+            <div class="row text-center g-3">
+                <div class="col-6 col-md-3"><div class="chiffre">850+</div><div class="text-muted small">Étudiants</div></div>
+                <div class="col-6 col-md-3"><div class="chiffre">3</div><div class="text-muted small">Formations</div></div>
+                <div class="col-6 col-md-3"><div class="chiffre">40</div><div class="text-muted small">Enseignants</div></div>
+                <div class="col-6 col-md-3"><div class="chiffre">92%</div><div class="text-muted small">Insertion pro</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- À propos -->
+    <section id="apropos" class="container py-5 my-4">
+        <div class="row align-items-center g-5">
+            <div class="col-md-6">
+                <p class="sur-titre mb-2">À propos</p>
+                <h2 class="fw-bold mb-3">Notre mission</h2>
+                <p class="text-muted">Notre département forme des étudiants capables de concevoir, développer et administrer des solutions informatiques.</p>
+                <ul class="list-unstyled mt-4">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Une pédagogie centrée sur la pratique</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>L'innovation au cœur des projets</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>La maîtrise des nouvelles technologies</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <img src="https://placehold.co/600x400/1e4fd8/ffffff?text=Departement+Informatique" class="img-fluid photo-apropos" alt="Présentation du département">
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations -->
+    <section id="formations" class="bg-light py-5">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <p class="sur-titre mb-2">Formations</p>
+                <h2 class="fw-bold">Nos formations</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm p-3">
+                        <div class="card-body">
+                            <div class="icone bg-primary bg-opacity-10 text-primary mb-3"><i class="bi bi-code-slash"></i></div>
+                            <h5 class="card-title fw-bold">Génie Logiciel</h5>
+                            <p class="card-text text-muted">Formation en conception et développement d'applications informatiques.</p>
+                            <a href="#contact" class="btn btn-link px-0 fw-semibold text-decoration-none">En savoir plus <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm p-3">
+                        <div class="card-body">
+                            <div class="icone bg-success bg-opacity-10 text-success mb-3"><i class="bi bi-hdd-network"></i></div>
+                            <h5 class="card-title fw-bold">Réseaux Informatiques</h5>
+                            <p class="card-text text-muted">Formation en administration et sécurité des réseaux.</p>
+                            <a href="#contact" class="btn btn-link px-0 fw-semibold text-decoration-none">En savoir plus <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm p-3">
+                        <div class="card-body">
+                            <div class="icone bg-warning bg-opacity-10 text-warning mb-3"><i class="bi bi-diagram-3"></i></div>
+                            <h5 class="card-title fw-bold">Systèmes d'Information</h5>
+                            <p class="card-text text-muted">Formation en gestion et conception des systèmes d'information.</p>
+                            <a href="#contact" class="btn btn-link px-0 fw-semibold text-decoration-none">En savoir plus <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actualités -->
+    <section id="actualites" class="container py-5 my-3">
+        <div class="text-center mb-4">
+            <p class="sur-titre mb-2">Actualités</p>
+            <h2 class="fw-bold">Les dernières nouvelles</h2>
+        </div>
+        <div class="alert alert-info d-flex align-items-center rounded-4 border-0">
+            <i class="bi bi-info-circle-fill fs-4 me-3"></i>
+            Les inscriptions pour la nouvelle année universitaire sont ouvertes.
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm p-3 flex-row align-items-start gap-3">
+                    <div class="date"><div class="fs-4 fw-bold">15</div><small>JAN</small></div>
+                    <div>
+                        <h5 class="fw-bold">Journée scientifique <span class="badge bg-success">Nouveau</span></h5>
+                        <p class="text-muted mb-0">Le département organise une journée consacrée aux nouvelles technologies.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm p-3 flex-row align-items-start gap-3">
+                    <div class="date"><div class="fs-4 fw-bold">02</div><small>FÉV</small></div>
+                    <div>
+                        <h5 class="fw-bold">Conférence informatique</h5>
+                        <p class="text-muted mb-0">Une conférence sera organisée autour de l'intelligence artificielle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="bg-light py-5">
+        <div class="container py-3">
+            <div class="text-center mb-5">
+                <p class="sur-titre mb-2">Contact</p>
+                <h2 class="fw-bold">Contactez-nous</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="contact-info h-100 p-4">
+                        <h5 class="fw-bold mb-4">Nos coordonnées</h5>
+                        <p><i class="bi bi-geo-alt-fill me-2"></i> Campus universitaire</p>
+                        <p><i class="bi bi-envelope-fill me-2"></i> contact@departement-info.edu</p>
+                        <p><i class="bi bi-telephone-fill me-2"></i> +221 00 000 00 00</p>
+                        <p class="mb-0"><i class="bi bi-clock-fill me-2"></i> Lun – Ven, 8 h – 17 h</p>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <form class="card shadow-sm p-4 h-100">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nom" class="form-label fw-semibold">Nom complet</label>
+                                <input type="text" class="form-control" id="nom" placeholder="Entrez votre nom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-semibold">Adresse e-mail</label>
+                                <input type="email" class="form-control" id="email" placeholder="exemple@email.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="formation" class="form-label fw-semibold">Formation souhaitée</label>
+                                <select class="form-select" id="formation">
+                                    <option selected>Choisir une formation</option>
+                                    <option>Génie Logiciel</option>
+                                    <option>Réseaux Informatiques</option>
+                                    <option>Systèmes d'Information</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label fw-semibold">Votre message</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="Écrivez votre message ici"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg px-5"><i class="bi bi-send-fill me-2"></i>Envoyer</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <h5 class="fw-bold"><i class="bi bi-cpu-fill text-warning me-2"></i>Département Informatique</h5>
+                    <p class="opacity-75">Formons les talents du numérique de demain.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h6 class="fw-bold">Navigation</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#apropos">À propos</a></li>
+                        <li><a href="#formations">Formations</a></li>
+                        <li><a href="#actualites">Actualités</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h6 class="fw-bold">Suivez-nous</h6>
+                    <div class="d-flex gap-3 fs-4">
+                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="text-center small opacity-75 mb-0">© 2026 Département Informatique — Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

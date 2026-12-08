@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TP Bootstrap 5 — Site d’un département universitaire</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ee;--card:#fffdf9;--ink:#1d1a24;--muted:#625c6e;--line:#e2dbd0;--accent:#2f5fd0;--accent2:#e3eaf9;--code:#1b1e27;--codeink:#e6ebf5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121419;--card:#1a1d25;--ink:#edf0f6;--muted:#9ea6b6;--line:#2a2f3b;--accent:#86a8ff;--accent2:#222a3d;--code:#0c0e13;--codeink:#e3e8f3;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:40px;padding:0 20px}
+aside{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0;font-size:.9rem}
+aside a{display:block;color:var(--muted);text-decoration:none;padding:3px 0}
+aside a:hover{color:var(--accent)}
+aside b{display:block;margin:14px 0 4px;font-family:Fraunces,serif}
+@media (max-width:860px){.layout{grid-template-columns:1fr}aside{display:none}}
+main{min-width:0;max-width:78ch}
+header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.8rem;margin-top:.2em}h3{font-size:1.15rem;margin-top:1.5em}
+.part{padding:40px 0 8px;border-bottom:1px solid var(--line)}
+.part>p.meta:first-child{margin-top:0}
+.meta{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.tip{border-left:4px solid var(--accent)}
+.res{border-left:4px solid #2e9a5e}
+.code{margin:14px 0}
+.code pre{background:var(--code);color:var(--codeink);padding:16px;border-radius:12px;overflow-x:auto;font:13px/1.55 "IBM Plex Mono",monospace;margin:0}
+.bar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:6px}
+button{font:600 .85rem "IBM Plex Sans",sans-serif;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:6px 12px;border-radius:8px;cursor:pointer}
+button.fill{background:var(--accent);color:#fff}
+code{font-family:"IBM Plex Mono",monospace;background:var(--accent2);padding:1px 6px;border-radius:5px;font-size:.88em}
+ul.check{list-style:none;padding:0}ul.check li{padding:6px 0;border-bottom:1px dashed var(--line)}
+ul.check input{margin-right:10px;accent-color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:.6em 0 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+td,th{border:1px solid var(--line);padding:8px 12px;text-align:left}td:last-child,th:last-child{text-align:right}
+footer{padding:32px 0 60px;color:var(--muted);font-size:.9rem}
+textarea.src{display:none}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+<b>Préparation</b><a href="#e1">1 · Outils</a><a href="#e2">2 · Bootstrap (CDN)</a>
+<b>Construction</b><a href="#e3">3 · Conteneur</a><a href="#e4">4 · Grille</a><a href="#e5">5 · Navbar</a><a href="#e6">6 · Accueil</a><a href="#e7">7 · À propos</a><a href="#e8">8 · Formations</a><a href="#e9">9 · Actualités</a><a href="#e10">10 · Contact</a><a href="#e11">11 · Pied de page</a><a href="#e12">12 · CSS</a>
+<b>Responsive &amp; tests</b><a href="#e13">13 · Responsive</a><a href="#e14">14 · Vérification</a>
+<b>Corrigés</b><a href="#final">Code final</a><a href="#questions">Questions &amp; corrigés</a>
+</aside>
+<main>
+<header>
+<p class="meta">TP pratique · Bootstrap 5.3</p>
+<h1>Créer le site d’un département universitaire</h1>
+<p>Navigation, accueil, présentation, formations, actualités, formulaire de contact et pied de page : un site complet et responsive, construit pas à pas avec Bootstrap 5.</p>
+<p><b>Objectif général :</b> maîtriser les principales fonctionnalités de Bootstrap 5 à travers un projet concret.</p>
+</header>
+
+<div class="part" id="e1">
+<p class="meta">Partie I · Étape 1</p>
+<h2>Préparer l’environnement</h2>
+<p>Outils : <b>Visual Studio Code</b> pour écrire le code, un <b>navigateur</b> (Chrome, Firefox ou Edge) et <b>Bootstrap 5</b> pour la mise en forme.</p>
+<h3>Créer le dossier du projet</h3>
+<ol><li>Créer un dossier <code>TP_BOOTSTRAP</code> sur le Bureau.</li><li>Ouvrir Visual Studio Code, puis <b>File → Open Folder</b>.</li><li>Sélectionner <code>TP_BOOTSTRAP</code>.</li></ol>
+<h3>Créer les fichiers</h3>
+<textarea class="src">
+TP_BOOTSTRAP/
+├── index.html   ← structure du site
+└── style.css    ← nos styles personnalisés
+</textarea>
+</div>
+
+<div class="part" id="e2">
+<p class="meta">Partie II · Étape 2</p>
+<h2>Intégrer Bootstrap 5</h2>
+<p>Un <b>CDN</b> (Content Delivery Network) permet de charger Bootstrap depuis Internet, sans télécharger ses fichiers. Copiez ce code dans <code>index.html</code> :</p>
+<textarea class="src" data-run>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Département Informatique</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Notre fichier CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Bienvenue dans notre département</h1>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+</textarea>
+<div class="box"><code>&lt;!DOCTYPE html&gt;</code> : document HTML5 · <code>lang="fr"</code> : page en français · <code>charset="UTF-8"</code> : accents corrects · <code>viewport</code> : adaptation aux mobiles · lien CSS : styles Bootstrap · <code>style.css</code> : nos styles · script : composants interactifs (menu mobile…).</div>
+<p>Enregistrez (<code>Ctrl + S</code>) et ouvrez <code>index.html</code> dans le navigateur.</p>
+<div class="box res"><b>Résultat attendu :</b> le titre « Bienvenue dans notre département » s’affiche.</div>
+<div class="box tip"><b>À retenir :</b> avec la méthode CDN, une connexion Internet est nécessaire.</div>
+</div>
+
+<div class="part" id="e3">
+<p class="meta">Partie III · Étape 3</p>
+<h2>Créer un conteneur</h2>
+<p><code>container</code> centre le contenu avec une largeur maximale qui évolue selon l’écran ; <code>container-fluid</code> occupe toute la largeur. Dans <code>&lt;body&gt;</code>, remplacez le titre par :</p>
+<textarea class="src">
+<div class="container mt-5">
+    <h1 class="text-center">Département Informatique</h1>
+    <p class="text-center">Bienvenue sur le site de notre département.</p>
+</div>
+</textarea>
+<div class="box"><code>container</code> : zone centrée · <code>mt-5</code> : marge en haut (5 = niveau d’espacement prédéfini) · <code>text-center</code> : texte centré.</div>
+<div class="box res"><b>Résultat attendu :</b> titre et paragraphe centrés, avec un espace en haut.</div>
+</div>
+
+<div class="part" id="e4">
+<p class="meta">Étape 4</p>
+<h2>Le système de grille</h2>
+<p>La grille repose sur <b>12 colonnes</b> : <code>row</code> crée une ligne, <code>col</code> une colonne ; <code>col-md-4</code>, <code>col-md-6</code>, <code>col-md-12</code> occupent 4, 6 ou 12 colonnes à partir des écrans moyens (≥ 768 px). Ajoutez dans le conteneur :</p>
+<textarea class="src">
+<div class="row mt-4">
+    <div class="col-md-4">
+        <h3>Informatique</h3>
+        <p>Étude des systèmes informatiques.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Réseaux</h3>
+        <p>Étude des réseaux informatiques.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Développement</h3>
+        <p>Création d'applications web.</p>
+    </div>
+</div>
+</textarea>
+<div class="box tip">Calcul : 4 + 4 + 4 = 12. Sur un petit écran, les colonnes s’empilent automatiquement.</div>
+<div class="box res"><b>Résultat attendu :</b> trois blocs sur la même ligne sur un écran suffisamment large.</div>
+</div>
+
+<div class="part" id="e5">
+<p class="meta">Étape 5</p>
+<h2>La barre de navigation</h2>
+<p>Ajoutez ce code juste après l’ouverture de <code>&lt;body&gt;</code> :</p>
+<textarea class="src">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="#">Département Informatique</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" href="#apropos">À propos</a></li>
+                <li class="nav-item"><a class="nav-link" href="#formations">Formations</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</textarea>
+<div class="box"><code>navbar-expand-lg</code> : menu horizontal sur grand écran · <code>navbar-dark</code> : couleurs pour fond sombre · <code>bg-primary</code> : fond bleu · <code>navbar-toggler</code> : bouton du menu mobile · <code>data-bs-toggle="collapse"</code> : affiche/masque le menu · <code>data-bs-target="#menu"</code> : zone ciblée (doit correspondre à <code>id="menu"</code>) · <code>ms-auto</code> : liens poussés à droite · <code>href="#formations"</code> : lien vers la section d’<code>id</code> « formations ».</div>
+<div class="box res"><b>Résultat attendu :</b> une barre bleue en haut ; sur petit écran, les liens sont regroupés derrière un bouton menu.</div>
+</div>
+
+<div class="part" id="e6">
+<p class="meta">Étape 6</p>
+<h2>La section d’accueil</h2>
+<p>Ajoutez après la barre de navigation :</p>
+<textarea class="src">
+<section id="accueil" class="bg-light text-center p-5">
+    <div class="container">
+        <h1 class="display-4">Bienvenue au Département Informatique</h1>
+        <p class="lead">Formons les talents du numérique de demain.</p>
+        <a href="#formations" class="btn btn-primary btn-lg">Découvrir nos formations</a>
+    </div>
+</section>
+</textarea>
+<div class="box"><code>bg-light</code> : fond clair · <code>p-5</code> : espacement intérieur · <code>display-4</code> : grand titre · <code>lead</code> : paragraphe mis en valeur · <code>btn btn-primary</code> : bouton bleu · <code>btn-lg</code> : grand bouton · <code>id="accueil"</code> : identifie la section.</div>
+<div class="box res"><b>Résultat attendu :</b> fond clair, grand titre, texte de présentation et bouton.</div>
+</div>
+
+<div class="part" id="e7">
+<p class="meta">Étape 7</p>
+<h2>Présenter le département</h2>
+<textarea class="src">
+<section id="apropos" class="container my-5">
+    <h2 class="text-center mb-4">À propos de notre département</h2>
+
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h3>Notre mission</h3>
+            <p>Notre département forme des étudiants capables de concevoir,
+               développer et administrer des solutions informatiques.</p>
+            <p>Nous mettons l'accent sur la pratique, l'innovation et
+               la maîtrise des nouvelles technologies.</p>
+        </div>
+        <div class="col-md-6">
+            <img src="https://placehold.co/600x350" class="img-fluid rounded"
+                 alt="Présentation du département">
+        </div>
+    </div>
+</section>
+</textarea>
+<div class="box"><code>my-5</code> : marges verticales · <code>col-md-6</code> : deux colonnes · <code>align-items-center</code> : alignement vertical · <code>img-fluid</code> : image responsive · <code>rounded</code> : coins arrondis. L’image provisoire peut être remplacée par une vraie photo.</div>
+<div class="box res"><b>Résultat attendu :</b> le texte à gauche, l’image à droite.</div>
+</div>
+
+<div class="part" id="e8">
+<p class="meta">Étape 8</p>
+<h2>Les formations avec des cards</h2>
+<p>Une <b>card</b> présente une information dans un bloc structuré : <code>card</code>, <code>card-body</code>, <code>card-title</code>, <code>card-text</code>, <code>card-img-top</code> (image en haut).</p>
+<textarea class="src">
+<section id="formations" class="container my-5">
+    <h2 class="text-center mb-4">Nos formations</h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Génie Logiciel</h5>
+                    <p class="card-text">Formation en conception et développement d'applications informatiques.</p>
+                    <a href="#contact" class="btn btn-primary">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Réseaux Informatiques</h5>
+                    <p class="card-text">Formation en administration et sécurité des réseaux.</p>
+                    <a href="#contact" class="btn btn-primary">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Systèmes d'Information</h5>
+                    <p class="card-text">Formation en gestion et conception des systèmes d'information.</p>
+                    <a href="#contact" class="btn btn-primary">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</textarea>
+<div class="box"><code>g-4</code> : espace entre les colonnes · <code>h-100</code> : cartes de même hauteur.</div>
+<div class="box res"><b>Résultat attendu :</b> trois cartes alignées sur grand écran, empilées sur petit écran.</div>
+</div>
+
+<div class="part" id="e9">
+<p class="meta">Étape 9</p>
+<h2>La section Actualités</h2>
+<textarea class="src">
+<section id="actualites" class="container my-5">
+    <h2 class="text-center mb-4">Actualités</h2>
+
+    <div class="alert alert-info">
+        Les inscriptions pour la nouvelle année universitaire sont ouvertes.
+    </div>
+
+    <div class="mb-3">
+        <h5>Journée scientifique <span class="badge bg-success">Nouveau</span></h5>
+        <p>Le département organise une journée consacrée aux nouvelles technologies.</p>
+    </div>
+
+    <div class="mb-3">
+        <h5>Conférence informatique</h5>
+        <p>Une conférence sera organisée autour de l'intelligence artificielle.</p>
+    </div>
+</section>
+</textarea>
+<div class="box"><code>alert alert-info</code> : message informatif · <code>badge bg-success</code> : étiquette verte · <code>mb-3</code> : marge en bas. L’<code>id="actualites"</code> permet d’ajouter un lien « Actualités » dans le menu.</div>
+<div class="box res"><b>Résultat attendu :</b> un message d’information et deux actualités.</div>
+</div>
+
+<div class="part" id="e10">
+<p class="meta">Étape 10</p>
+<h2>Le formulaire de contact</h2>
+<textarea class="src">
+<section id="contact" class="container my-5">
+    <h2 class="text-center mb-4">Contactez-nous</h2>
+
+    <form>
+        <div class="mb-3">
+            <label for="nom" class="form-label">Nom complet</label>
+            <input type="text" class="form-control" id="nom" placeholder="Entrez votre nom" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Adresse e-mail</label>
+            <input type="email" class="form-control" id="email" placeholder="exemple@email.com" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="formation" class="form-label">Formation souhaitée</label>
+            <select class="form-select" id="formation">
+                <option selected>Choisir une formation</option>
+                <option>Génie Logiciel</option>
+                <option>Réseaux Informatiques</option>
+                <option>Systèmes d'Information</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="message" class="form-label">Votre message</label>
+            <textarea class="form-control" id="message" rows="4"
+                      placeholder="Écrivez votre message ici">&lt;/textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Envoyer</button>
+    </form>
+</section>
+</textarea>
+<div class="box"><code>form-label</code> : nom du champ · <code>form-control</code> : champs de saisie et <code>textarea</code> · <code>form-select</code> : liste déroulante · <code>btn btn-success</code> : bouton vert · <code>required</code> : champ obligatoire · <code>for</code> du label = <code>id</code> du champ.</div>
+<div class="box tip"><b>Remarque :</b> ce formulaire est une interface de démonstration. Pour recevoir réellement les messages, il faut un traitement côté serveur ou un service adapté.</div>
+<div class="box res"><b>Résultat attendu :</b> quatre champs et un bouton d’envoi.</div>
+</div>
+
+<div class="part" id="e11">
+<p class="meta">Étape 11</p>
+<h2>Le pied de page</h2>
+<p>Ajoutez à la fin du contenu, juste avant les scripts :</p>
+<textarea class="src">
+<footer class="bg-dark text-white text-center py-4">
+    <div class="container">
+        <p>Département Informatique</p>
+        <p>© 2026 - Tous droits réservés.</p>
+    </div>
+</footer>
+</textarea>
+<div class="box"><code>bg-dark</code> : fond sombre · <code>text-white</code> : texte blanc · <code>py-4</code> : espacement vertical.</div>
+<div class="box res"><b>Résultat attendu :</b> un pied de page sombre avec le nom du département et le copyright.</div>
+</div>
+
+<div class="part" id="e12">
+<p class="meta">Étape 12</p>
+<h2>Personnaliser avec CSS</h2>
+<p>Ouvrez <code>style.css</code> et ajoutez :</p>
+<textarea class="src">
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+section {
+    scroll-margin-top: 70px;
+}
+
+.card {
+    border: none;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+footer {
+    margin-top: 40px;
+}
+</textarea>
+<div class="box"><code>box-shadow</code> : ombre sous la navbar · <code>transition</code> + <code>:hover</code> + <code>translateY(-5px)</code> : la carte monte légèrement au survol · <code>scroll-margin-top</code> : la section n’est pas cachée par la navbar lors du clic sur une ancre.</div>
+<div class="box res"><b>Résultat attendu :</b> navbar ombrée et cartes animées au survol.</div>
+</div>
+
+<div class="part" id="e13">
+<p class="meta">Partie IV · Étape 13</p>
+<h2>Rendre le site responsive</h2>
+<p>Classes utiles : <code>col-12</code> (toute la largeur), <code>col-md-6</code> (moitié dès 768 px), <code>col-lg-4</code> (4 colonnes dès 992 px), <code>d-none</code> (masquer), <code>d-md-block</code> (afficher dès 768 px), <code>d-flex</code> (Flexbox).</p>
+<p>Dans la section Formations, remplacez pour les <b>trois</b> cartes :</p>
+<textarea class="src">
+<!-- Avant -->
+<div class="col-md-4">
+
+<!-- Après -->
+<div class="col-12 col-md-6 col-lg-4">
+</textarea>
+<div class="box">Téléphone : 1 carte par ligne · tablette : 2 · grand écran : 3.</div>
+<h3>Tester</h3>
+<ol><li>Ouvrir le site, appuyer sur <code>F12</code>.</li><li>Activer le mode appareil mobile (<code>Ctrl + Maj + M</code>).</li><li>Tester plusieurs tailles et vérifier qu’il n’y a aucun débordement horizontal.</li></ol>
+</div>
+
+<div class="part" id="e14">
+<p class="meta">Partie V · Étape 14</p>
+<h2>Vérifier le site complet</h2>
+<p>Enregistrez tout, ouvrez <code>index.html</code>, cliquez les liens du menu, testez le menu mobile, les cartes, le formulaire, les marges et couleurs, sur ordinateur et téléphone.</p>
+<ul class="check">
+<li><label><input type="checkbox">La barre de navigation s’affiche</label></li>
+<li><label><input type="checkbox">Le menu mobile fonctionne</label></li>
+<li><label><input type="checkbox">La section d’accueil apparaît</label></li>
+<li><label><input type="checkbox">La présentation du département est correcte</label></li>
+<li><label><input type="checkbox">Les trois formations sont affichées</label></li>
+<li><label><input type="checkbox">Les actualités apparaissent</label></li>
+<li><label><input type="checkbox">Le formulaire est visible</label></li>
+<li><label><input type="checkbox">Le pied de page apparaît</label></li>
+<li><label><input type="checkbox">Le site est responsive</label></li>
+</ul>
+</div>
+
+<div class="part" id="final">
+<p class="meta">Corrigé</p>
+<h2>Code final complet</h2>
+<p>Le fichier <code>index.html</code> terminé, toutes étapes intégrées (avec l’étape 13 appliquée). « Voir le rendu » l’ouvre avec <code>style.css</code> déjà appliqué.</p>
+<textarea class="src" data-run id="final-src">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Département Informatique&lt;/title&gt;
+    &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;!-- ÉTAPE 5 : Barre de navigation --&gt;
+    &lt;nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top"&gt;
+        &lt;div class="container"&gt;
+            &lt;a class="navbar-brand" href="#"&gt;Département Informatique&lt;/a&gt;
+            &lt;button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"&gt;
+                &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;div class="collapse navbar-collapse" id="menu"&gt;
+                &lt;ul class="navbar-nav ms-auto"&gt;
+                    &lt;li class="nav-item"&gt;&lt;a class="nav-link active" href="#accueil"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+                    &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#apropos"&gt;À propos&lt;/a&gt;&lt;/li&gt;
+                    &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#formations"&gt;Formations&lt;/a&gt;&lt;/li&gt;
+                    &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#actualites"&gt;Actualités&lt;/a&gt;&lt;/li&gt;
+                    &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- ÉTAPE 6 : Section d'accueil --&gt;
+    &lt;section id="accueil" class="bg-light text-center p-5"&gt;
+        &lt;div class="container"&gt;
+            &lt;h1 class="display-4"&gt;Bienvenue au Département Informatique&lt;/h1&gt;
+            &lt;p class="lead"&gt;Formons les talents du numérique de demain.&lt;/p&gt;
+            &lt;a href="#formations" class="btn btn-primary btn-lg"&gt;Découvrir nos formations&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ÉTAPES 3 et 4 : Conteneur et grille --&gt;
+    &lt;div class="container mt-5"&gt;
+        &lt;h2 class="text-center"&gt;Département Informatique&lt;/h2&gt;
+        &lt;p class="text-center"&gt;Bienvenue sur le site de notre département.&lt;/p&gt;
+        &lt;div class="row mt-4"&gt;
+            &lt;div class="col-md-4"&gt;
+                &lt;h3&gt;Informatique&lt;/h3&gt;
+                &lt;p&gt;Étude des systèmes informatiques.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="col-md-4"&gt;
+                &lt;h3&gt;Réseaux&lt;/h3&gt;
+                &lt;p&gt;Étude des réseaux informatiques.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="col-md-4"&gt;
+                &lt;h3&gt;Développement&lt;/h3&gt;
+                &lt;p&gt;Création d'applications web.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- ÉTAPE 7 : À propos --&gt;
+    &lt;section id="apropos" class="container my-5"&gt;
+        &lt;h2 class="text-center mb-4"&gt;À propos de notre département&lt;/h2&gt;
+        &lt;div class="row align-items-center"&gt;
+            &lt;div class="col-md-6"&gt;
+                &lt;h3&gt;Notre mission&lt;/h3&gt;
+                &lt;p&gt;Notre département forme des étudiants capables de concevoir, développer et administrer des solutions informatiques.&lt;/p&gt;
+                &lt;p&gt;Nous mettons l'accent sur la pratique, l'innovation et la maîtrise des nouvelles technologies.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="col-md-6"&gt;
+                &lt;img src="https://placehold.co/600x350" class="img-fluid rounded" alt="Présentation du département"&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ÉTAPES 8 et 13 : Formations (cards responsives) --&gt;
+    &lt;section id="formations" class="container my-5"&gt;
+        &lt;h2 class="text-center mb-4"&gt;Nos formations&lt;/h2&gt;
+        &lt;div class="row g-4"&gt;
+            &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+                &lt;div class="card h-100"&gt;
+                    &lt;div class="card-body"&gt;
+                        &lt;h5 class="card-title"&gt;Génie Logiciel&lt;/h5&gt;
+                        &lt;p class="card-text"&gt;Formation en conception et développement d'applications informatiques.&lt;/p&gt;
+                        &lt;a href="#contact" class="btn btn-primary"&gt;En savoir plus&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+                &lt;div class="card h-100"&gt;
+                    &lt;div class="card-body"&gt;
+                        &lt;h5 class="card-title"&gt;Réseaux Informatiques&lt;/h5&gt;
+                        &lt;p class="card-text"&gt;Formation en administration et sécurité des réseaux.&lt;/p&gt;
+                        &lt;a href="#contact" class="btn btn-primary"&gt;En savoir plus&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="col-12 col-md-6 col-lg-4"&gt;
+                &lt;div class="card h-100"&gt;
+                    &lt;div class="card-body"&gt;
+                        &lt;h5 class="card-title"&gt;Systèmes d'Information&lt;/h5&gt;
+                        &lt;p class="card-text"&gt;Formation en gestion et conception des systèmes d'information.&lt;/p&gt;
+                        &lt;a href="#contact" class="btn btn-primary"&gt;En savoir plus&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ÉTAPE 9 : Actualités --&gt;
+    &lt;section id="actualites" class="container my-5"&gt;
+        &lt;h2 class="text-center mb-4"&gt;Actualités&lt;/h2&gt;
+        &lt;div class="alert alert-info"&gt;Les inscriptions pour la nouvelle année universitaire sont ouvertes.&lt;/div&gt;
+        &lt;div class="mb-3"&gt;
+            &lt;h5&gt;Journée scientifique &lt;span class="badge bg-success"&gt;Nouveau&lt;/span&gt;&lt;/h5&gt;
+            &lt;p&gt;Le département organise une journée consacrée aux nouvelles technologies.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="mb-3"&gt;
+            &lt;h5&gt;Conférence informatique&lt;/h5&gt;
+            &lt;p&gt;Une conférence sera organisée autour de l'intelligence artificielle.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ÉTAPE 10 : Formulaire de contact --&gt;
+    &lt;section id="contact" class="container my-5"&gt;
+        &lt;h2 class="text-center mb-4"&gt;Contactez-nous&lt;/h2&gt;
+        &lt;form&gt;
+            &lt;div class="mb-3"&gt;
+                &lt;label for="nom" class="form-label"&gt;Nom complet&lt;/label&gt;
+                &lt;input type="text" class="form-control" id="nom" placeholder="Entrez votre nom" required&gt;
+            &lt;/div&gt;
+            &lt;div class="mb-3"&gt;
+                &lt;label for="email" class="form-label"&gt;Adresse e-mail&lt;/label&gt;
+                &lt;input type="email" class="form-control" id="email" placeholder="exemple@email.com" required&gt;
+            &lt;/div&gt;
+            &lt;div class="mb-3"&gt;
+                &lt;label for="formation" class="form-label"&gt;Formation souhaitée&lt;/label&gt;
+                &lt;select class="form-select" id="formation"&gt;
+                    &lt;option selected&gt;Choisir une formation&lt;/option&gt;
+                    &lt;option&gt;Génie Logiciel&lt;/option&gt;
+                    &lt;option&gt;Réseaux Informatiques&lt;/option&gt;
+                    &lt;option&gt;Systèmes d'Information&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            &lt;div class="mb-3"&gt;
+                &lt;label for="message" class="form-label"&gt;Votre message&lt;/label&gt;
+                &lt;textarea class="form-control" id="message" rows="4" placeholder="Écrivez votre message ici"&gt;&lt;/textarea&gt;
+            &lt;/div&gt;
+            &lt;button type="submit" class="btn btn-success"&gt;Envoyer&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ÉTAPE 11 : Pied de page --&gt;
+    &lt;footer class="bg-dark text-white text-center py-4"&gt;
+        &lt;div class="container"&gt;
+            &lt;p&gt;Département Informatique&lt;/p&gt;
+            &lt;p class="mb-0"&gt;© 2026 - Tous droits réservés.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;
+</textarea>
+</div>
+
+<div class="part" id="questions">
+<p class="meta">Partie VI</p>
+<h2>Questions de compréhension</h2>
+<p>Répondez d’abord, puis cliquez sur la question pour afficher le corrigé.</p>
+<h3>A. Questions de cours</h3>
+<details><summary>1. Qu’est-ce que Bootstrap ?</summary><p>Un framework CSS qui facilite la création de sites modernes et responsives grâce à des classes et des composants prédéfinis.</p></details>
+<details><summary>2. Quel est le rôle du CDN ?</summary><p>Charger les fichiers Bootstrap depuis un serveur distant, sans les télécharger ni les installer dans le projet.</p></details>
+<details><summary>3. Différence entre <code>container</code> et <code>container-fluid</code> ?</summary><p><code>container</code> a une largeur maximale adaptée à l’écran ; <code>container-fluid</code> occupe toute la largeur.</p></details>
+<details><summary>4. À quoi sert la classe <code>row</code> ?</summary><p>À créer une ligne dans la grille Bootstrap.</p></details>
+<details><summary>5. Sur combien de colonnes repose la grille ?</summary><p>12 colonnes.</p></details>
+<details><summary>6. À quoi sert <code>col-md-6</code> ?</summary><p>Occuper 6 colonnes sur 12 (la moitié) à partir du breakpoint moyen (768 px).</p></details>
+<details><summary>7. Quel est le rôle de <code>navbar</code> ?</summary><p>Créer une barre de navigation avec le nom du site et les liens vers les sections.</p></details>
+<details><summary>8. À quoi sert <code>card</code> ?</summary><p>Présenter une information dans un bloc structuré (titre, texte, image, bouton).</p></details>
+<details><summary>9. Différence entre <code>form-control</code> et <code>form-select</code> ?</summary><p><code>form-control</code> met en forme les champs de saisie ; <code>form-select</code> les listes déroulantes.</p></details>
+<details><summary>10. Qu’est-ce que le Responsive Design ?</summary><p>Une technique qui adapte automatiquement le site à toutes les tailles d’écran.</p></details>
+<h3>B. Questions pratiques</h3>
+<details><summary>11. Classe pour centrer un texte ?</summary><p><code>text-center</code></p></details>
+<details><summary>12. Classe pour une marge en haut ?</summary><p><code>mt-*</code>, par exemple <code>mt-5</code></p></details>
+<details><summary>13. Classe pour une image responsive ?</summary><p><code>img-fluid</code></p></details>
+<details><summary>14. Classes pour un bouton bleu ?</summary><p><code>btn btn-primary</code></p></details>
+<details><summary>15. Classes pour un message d’information ?</summary><p><code>alert alert-info</code></p></details>
+<details><summary>16. Classes pour un badge vert ?</summary><p><code>badge bg-success</code></p></details>
+<details><summary>17. Attribut pour rendre un champ obligatoire ?</summary><p><code>required</code></p></details>
+<details><summary>18. Attribut pour relier un lien à une section ?</summary><p><code>href="#…"</code>, associé à l’<code>id</code> de la section.</p></details>
+<details><summary>19. Classe pour espacer les colonnes d’une ligne ?</summary><p><code>g-*</code>, par exemple <code>g-4</code></p></details>
+<details><summary>20. Classe pour masquer un élément ?</summary><p><code>d-none</code></p></details>
+</div>
+
+<div class="part" style="border:0">
+<h2>Conclusion</h2>
+<p>Au terme de ce TP, vous savez intégrer Bootstrap, utiliser conteneurs et grille, créer une navbar, des cartes, des boutons, des formulaires, des alertes et des badges, rendre un site responsive et le personnaliser avec CSS.</p>
+<div class="box res"><b>Résultat final :</b> un site de présentation de département universitaire, structuré, moderne et adapté à tous les écrans.</div>
+</div>
+<footer>Documentation officielle : <a href="https://getbootstrap.com/docs/5.3/" target="_blank" rel="noopener">getbootstrap.com/docs/5.3</a></footer>
+</main>
+</div>
+<textarea class="src-css" hidden>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+section {
+    scroll-margin-top: 70px;
+}
+
+.card {
+    border: none;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+footer {
+    margin-top: 40px;
+}
+</textarea>
+<script>
+const css=document.querySelector('.src-css').value;
+document.querySelectorAll('textarea.src').forEach(t=>{
+  const code=t.value.replace(/^\n/,'').replace(/\n$/,'');
+  const w=document.createElement('div');w.className='code';
+  const bar=document.createElement('div');bar.className='bar';
+  const cp=document.createElement('button');cp.textContent='Copier';
+  cp.onclick=()=>navigator.clipboard.writeText(code).then(()=>{cp.textContent='Copié ✓';setTimeout(()=>cp.textContent='Copier',1500)}).catch(()=>{cp.textContent='Copie impossible'});
+  bar.append(cp);
+  if(t.hasAttribute('data-run')){const r=document.createElement('button');r.className='fill';r.textContent='Voir le rendu';
+    r.onclick=()=>{const h=code.replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>');window.open(URL.createObjectURL(new Blob([h],{type:'text/html'})),'_blank')};bar.append(r);}
+  const pre=document.createElement('pre');pre.textContent=code;w.append(bar,pre);t.after(w);
+});
+</script>
+</body>
+</html>
