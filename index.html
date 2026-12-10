@@ -48,12 +48,12 @@ textarea.src{display:none}
 </head>
 <body>
 <div class="layout">
-<aside><b>Préparation</b><a href="#e1">1 · Outils</a><a href="#e2">2 · Bootstrap (CDN)</a><b>Construction</b><a href="#e3">3 · Barre de navigation</a><a href="#e4">4 · Section d’accueil</a><a href="#e5">5 · Conteneur et grille </a><a href="#e6">6 · À propos du département</a><a href="#e7">7 · Les formations avec des cards</a><a href="#e8">8 · La section Actualités</a><a href="#e9">9 · Le formulaire de contact</a><a href="#e10">10 · Le pied de page</a><b>Responsive &amp; tests</b><a href="#e11">11 · Responsive et vérification</a><b>Corrigé</b><a href="#final">Code final</a><a href="#questions">Questions &amp; corrigés</a><b>Démonstration</b><a href="demo.html">Démo étape par étape</a><a href="site.html">Site final</a></aside>
+<aside><b>Préparation</b><a href="#e1">1 · Outils</a><a href="#e2">2 · Bootstrap (CDN)</a><b>Construction</b><a href="#e3">3 · Barre de navigation</a><a href="#e4">4 · Section d’accueil</a><a href="#e5">5 · Conteneur et grille </a><a href="#e6">6 · À propos du département</a><a href="#e7">7 · Les formations avec des cards</a><a href="#e8">8 · La section Actualités</a><a href="#e9">9 · Le formulaire de contact</a><a href="#e10">10 · Le pied de page</a><a href="#e11">11 · JavaScript </a><b>Responsive &amp; tests</b><a href="#e12">12 · Responsive et vérification</a><b>Corrigé</b><a href="#final">Code final</a><a href="#questions">Questions &amp; corrigés</a><b>Démonstration</b><a href="demo.html">Démo étape par étape</a><a href="site.html">Site final</a></aside>
 <main>
 <header>
 <p class="meta">TP pratique · Bootstrap 5.3</p>
 <h1>Créer le site d’un département universitaire</h1>
-<p>Navigation, accueil, chiffres clés, présentation, formations, actualités, formulaire de contact et pied de page : un site complet et responsive, construit pas à pas avec Bootstrap 5, Bootstrap Icons et un peu de CSS.</p>
+<p>Navigation, accueil, chiffres clés, présentation, formations, actualités, formulaire de contact, pied de page et un peu de JavaScript : un site complet et responsive, construit pas à pas avec HTML, CSS et JS.</p>
 <p><b>Objectif général :</b> maîtriser les principales fonctionnalités de Bootstrap 5 à travers un projet concret. <a href="demo.html">▶ Voir la démonstration étape par étape</a></p>
 </header>
 
@@ -92,6 +92,7 @@ TP_BOOTSTRAP/
     &lt;h1&gt;Bienvenue dans notre département&lt;/h1&gt;
 
     &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
 
 &lt;/html&gt;
@@ -144,6 +145,7 @@ section {
     &lt;/div&gt;
 &lt;/nav&gt;
 </textarea>
+
 <p>Ajoutez ensuite ces règles à la fin de <code>style.css</code> :</p>
 <textarea class="src">
 /* Barre de navigation */
@@ -184,6 +186,7 @@ section {
     &lt;/div&gt;
 &lt;/section&gt;
 </textarea>
+
 <p>Ajoutez ensuite ces règles à la fin de <code>style.css</code> :</p>
 <textarea class="src">
 /* Accueil */
@@ -249,6 +252,7 @@ section {
     &lt;/div&gt;
 &lt;/div&gt;
 </textarea>
+
 <p>Ajoutez ensuite ces règles à la fin de <code>style.css</code> :</p>
 <textarea class="src">
 /* Chiffres clés */
@@ -290,6 +294,7 @@ section {
     &lt;/div&gt;
 &lt;/section&gt;
 </textarea>
+
 <p>Ajoutez ensuite ces règles à la fin de <code>style.css</code> :</p>
 <textarea class="src">
 /* À propos */
@@ -355,6 +360,7 @@ section {
     &lt;/div&gt;
 &lt;/section&gt;
 </textarea>
+
 <p>Ajoutez ensuite ces règles à la fin de <code>style.css</code> :</p>
 <textarea class="src">
 /* Formations */
@@ -418,6 +424,7 @@ section {
     &lt;/div&gt;
 &lt;/section&gt;
 </textarea>
+
 <p>Ajoutez ensuite ces règles à la fin de <code>style.css</code> :</p>
 <textarea class="src">
 /* Actualités */
@@ -456,7 +463,7 @@ section {
                 &lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="col-lg-8"&gt;
-                &lt;form class="card shadow-sm p-4 h-100"&gt;
+                &lt;form class="card shadow-sm p-4 h-100" id="formContact"&gt;
                     &lt;div class="row g-3"&gt;
                         &lt;div class="col-md-6"&gt;
                             &lt;label for="nom" class="form-label fw-semibold"&gt;Nom complet&lt;/label&gt;
@@ -479,6 +486,7 @@ section {
                             &lt;label for="message" class="form-label fw-semibold"&gt;Votre message&lt;/label&gt;
                             &lt;textarea class="form-control" id="message" rows="4" placeholder="Écrivez votre message ici"&gt;&lt;/textarea&gt;
                         &lt;/div&gt;
+                        &lt;div class="col-12" id="confirmation"&gt;&lt;/div&gt;
                         &lt;div class="col-12"&gt;
                             &lt;button type="submit" class="btn btn-primary btn-lg px-5"&gt;&lt;i class="bi bi-send-fill me-2"&gt;&lt;/i&gt;Envoyer&lt;/button&gt;
                         &lt;/div&gt;
@@ -489,6 +497,7 @@ section {
     &lt;/div&gt;
 &lt;/section&gt;
 </textarea>
+
 <p>Ajoutez ensuite ces règles à la fin de <code>style.css</code> :</p>
 <textarea class="src">
 /* Contact */
@@ -504,7 +513,7 @@ section {
     padding: 0.7rem 1rem;
 }
 </textarea>
-<div class="box"><b>Explication :</b> <code>col-lg-4</code> / <code>col-lg-8</code> : coordonnées à gauche, formulaire à droite · <code>contact-info</code> : encadré bleu défini dans notre CSS · <code>form-label</code> : nom du champ · <code>form-control</code> : champs de saisie et zone de message · <code>form-select</code> : liste déroulante · <code>col-md-6</code> : deux champs par ligne sur ordinateur · <code>col-12</code> : champ pleine largeur · <code>required</code> : champ obligatoire · <code>btn btn-primary btn-lg</code> : grand bouton bleu avec icône. Le formulaire est une démonstration : il ne envoie rien sans traitement côté serveur.</div>
+<div class="box"><b>Explication :</b> <code>col-lg-4</code> / <code>col-lg-8</code> : coordonnées à gauche, formulaire à droite · <code>contact-info</code> : encadré bleu défini dans notre CSS · <code>form-label</code> : nom du champ · <code>form-control</code> : champs de saisie et zone de message · <code>form-select</code> : liste déroulante · <code>col-md-6</code> : deux champs par ligne sur ordinateur · <code>col-12</code> : champ pleine largeur · <code>required</code> : champ obligatoire · <code>btn btn-primary btn-lg</code> : grand bouton bleu avec icône. Le formulaire porte <code>id="formContact"</code> et contient une zone <code>id="confirmation"</code> : le JavaScript de l’étape 11 s’en servira. Il reste une démonstration : un vrai envoi demande un traitement côté serveur.</div>
 <div class="box res"><b>Résultat attendu :</b> Un encadré de coordonnées et un formulaire à quatre champs. Sur mobile, le formulaire passe sous les coordonnées. <a href="https://moussadia27.github.io/tp-bootstrap-departement/etape-09.html" target="_blank" rel="noopener">Voir le résultat</a></div>
 </div>
 <div class="part" id="e10">
@@ -542,6 +551,7 @@ section {
     &lt;/div&gt;
 &lt;/footer&gt;
 </textarea>
+
 <p>Ajoutez ensuite ces règles à la fin de <code>style.css</code> :</p>
 <textarea class="src">
 /* Pied de page */
@@ -562,7 +572,68 @@ footer a:hover {
 <div class="box res"><b>Résultat attendu :</b> Un pied de page sombre avec trois colonnes (présentation, navigation, réseaux sociaux) et le copyright. <a href="https://moussadia27.github.io/tp-bootstrap-departement/etape-10.html" target="_blank" rel="noopener">Voir le résultat</a></div>
 </div>
 <div class="part" id="e11">
-<p class="meta">Partie IV · Étape 11</p>
+<p class="meta">Partie III · Étape 11</p>
+<h2>JavaScript : rendre le site interactif</h2>
+<p>Jusqu’ici, le seul JavaScript est celui de Bootstrap. Nous écrivons maintenant le nôtre dans un fichier <code>script.js</code>. Il rend le formulaire de contact vivant et ajoute un bouton « retour en haut ». D’abord le bouton, à ajouter avant les scripts de la fin de <code>&lt;body&gt;</code> :</p>
+<textarea class="src">
+&lt;button id="haut" class="btn btn-accent shadow d-none" aria-label="Retour en haut"&gt;&lt;i class="bi bi-arrow-up"&gt;&lt;/i&gt;&lt;/button&gt;
+</textarea>
+<p>Ajoutez la balise de votre fichier JavaScript <b>juste après</b> celle de Bootstrap :</p>
+<textarea class="src">
+&lt;script src="script.js"&gt;&lt;/script&gt;
+</textarea>
+<p>Créez ensuite le fichier <code>script.js</code> dans <code>TP_BOOTSTRAP</code> et copiez-y ce code :</p>
+<textarea class="src">
+// 1. Formulaire de contact : message de confirmation
+const formulaire = document.getElementById("formContact");
+const confirmation = document.getElementById("confirmation");
+
+formulaire.addEventListener("submit", function (event) {
+    event.preventDefault(); // empêche le rechargement de la page
+
+    const nom = document.getElementById("nom").value;
+    const alerte = document.createElement("div");
+    alerte.className = "alert alert-success mb-0";
+    alerte.textContent = "Merci " + nom + ", votre message a bien été envoyé.";
+
+    confirmation.replaceChildren(alerte);
+    formulaire.reset();
+});
+
+// 2. Bouton « retour en haut »
+const boutonHaut = document.getElementById("haut");
+
+window.addEventListener("scroll", function () {
+    if (window.scrollY &gt; 300) {
+        boutonHaut.classList.remove("d-none");
+    } else {
+        boutonHaut.classList.add("d-none");
+    }
+});
+
+boutonHaut.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+</textarea>
+<p>Ajoutez ensuite ces règles à la fin de <code>style.css</code> :</p>
+<textarea class="src">
+/* JavaScript : bouton retour en haut */
+#haut {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    z-index: 1000;
+}
+</textarea>
+<div class="box"><b>Explication :</b> <code>id="haut"</code> : identifiant que le JavaScript utilise pour retrouver le bouton · <code>d-none</code> : bouton caché au départ · <code>bi-arrow-up</code> : icône flèche · notre CSS le fixe en bas à gauche de l’écran. <b>Le JavaScript :</b> <code>document.getElementById("…")</code> retrouve un élément grâce à son <code>id</code> · <code>addEventListener("submit", …)</code> réagit à un événement (ici l’envoi du formulaire) · <code>event.preventDefault()</code> empêche le rechargement de la page · <code>.value</code> lit ce que l’utilisateur a saisi · <code>createElement</code> et <code>textContent</code> construisent un message sans risque · <code>formulaire.reset()</code> vide le formulaire · <code>window.scrollY</code> donne la position de défilement · <code>classList.add / remove</code> ajoute ou retire une classe Bootstrap (<code>d-none</code> masque l’élément) · <code>scrollTo({{ behavior: "smooth" }})</code> remonte en douceur.</div>
+<div class="box res"><b>Résultat attendu :</b> À l’envoi du formulaire, un message vert « Merci …, votre message a bien été envoyé » s’affiche sans recharger la page. Après avoir fait défiler la page, un bouton rond jaune apparaît en bas à gauche et ramène en haut. <a href="https://moussadia27.github.io/tp-bootstrap-departement/etape-11.html" target="_blank" rel="noopener">Voir le résultat</a></div>
+</div>
+<div class="part" id="e12">
+<p class="meta">Partie IV · Étape 12</p>
 <h2>Responsive design et vérification</h2>
 <p>Le site est déjà responsive : chaque classe de grille construite au fil des étapes adapte l’affichage à la taille de l’écran. Vérifiez-le :</p>
 <div class="box"><code>col-6 col-md-3</code> (chiffres : 2 puis 4 par ligne) · <code>col-12 col-md-6 col-lg-4</code> (formations : 1, 2 puis 3 par ligne) · <code>d-none d-lg-block</code> (visuel d’accueil masqué sur mobile) · <code>navbar-expand-lg</code> (menu hamburger sous 992 px).</div>
@@ -576,6 +647,8 @@ footer a:hover {
 <li><label><input type="checkbox">Les actualités apparaissent avec leurs dates</label></li>
 <li><label><input type="checkbox">Le formulaire et les coordonnées sont visibles</label></li>
 <li><label><input type="checkbox">Le pied de page apparaît</label></li>
+<li><label><input type="checkbox">Le formulaire affiche un message de confirmation à l’envoi</label></li>
+<li><label><input type="checkbox">Le bouton « retour en haut » apparaît après défilement</label></li>
 <li><label><input type="checkbox">Le site est responsive</label></li>
 </ul>
 </div>
@@ -762,7 +835,7 @@ footer a:hover {
                     &lt;/div&gt;
                 &lt;/div&gt;
                 &lt;div class="col-lg-8"&gt;
-                    &lt;form class="card shadow-sm p-4 h-100"&gt;
+                    &lt;form class="card shadow-sm p-4 h-100" id="formContact"&gt;
                         &lt;div class="row g-3"&gt;
                             &lt;div class="col-md-6"&gt;
                                 &lt;label for="nom" class="form-label fw-semibold"&gt;Nom complet&lt;/label&gt;
@@ -785,6 +858,7 @@ footer a:hover {
                                 &lt;label for="message" class="form-label fw-semibold"&gt;Votre message&lt;/label&gt;
                                 &lt;textarea class="form-control" id="message" rows="4" placeholder="Écrivez votre message ici"&gt;&lt;/textarea&gt;
                             &lt;/div&gt;
+                            &lt;div class="col-12" id="confirmation"&gt;&lt;/div&gt;
                             &lt;div class="col-12"&gt;
                                 &lt;button type="submit" class="btn btn-primary btn-lg px-5"&gt;&lt;i class="bi bi-send-fill me-2"&gt;&lt;/i&gt;Envoyer&lt;/button&gt;
                             &lt;/div&gt;
@@ -826,7 +900,11 @@ footer a:hover {
         &lt;/div&gt;
     &lt;/footer&gt;
 
+    &lt;!-- Bouton retour en haut --&gt;
+    &lt;button id="haut" class="btn btn-accent shadow d-none" aria-label="Retour en haut"&gt;&lt;i class="bi bi-arrow-up"&gt;&lt;/i&gt;&lt;/button&gt;
+
     &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
 &lt;/body&gt;
 
 &lt;/html&gt;
@@ -991,6 +1069,51 @@ footer a {
 footer a:hover {
     color: #fff;
 }
+
+/* JavaScript : bouton retour en haut */
+#haut {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    z-index: 1000;
+}
+
+</textarea>
+<p><code>script.js</code> terminé :</p>
+<textarea class="src">
+// 1. Formulaire de contact : message de confirmation
+const formulaire = document.getElementById("formContact");
+const confirmation = document.getElementById("confirmation");
+
+formulaire.addEventListener("submit", function (event) {
+    event.preventDefault(); // empêche le rechargement de la page
+
+    const nom = document.getElementById("nom").value;
+    const alerte = document.createElement("div");
+    alerte.className = "alert alert-success mb-0";
+    alerte.textContent = "Merci " + nom + ", votre message a bien été envoyé.";
+
+    confirmation.replaceChildren(alerte);
+    formulaire.reset();
+});
+
+// 2. Bouton « retour en haut »
+const boutonHaut = document.getElementById("haut");
+
+window.addEventListener("scroll", function () {
+    if (window.scrollY &gt; 300) {
+        boutonHaut.classList.remove("d-none");
+    } else {
+        boutonHaut.classList.add("d-none");
+    }
+});
+
+boutonHaut.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 </textarea>
 </div>
@@ -1186,6 +1309,17 @@ footer a {
 
 footer a:hover {
     color: #fff;
+}
+
+/* JavaScript : bouton retour en haut */
+#haut {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    z-index: 1000;
 }
 </textarea>
 <script>
