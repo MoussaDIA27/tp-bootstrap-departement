@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Étape 3 — Barre de navigation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+/* Base */
+:root {
+    --bleu: #1e4fd8;
+    --bleu-fonce: #0b1f4d;
+    --accent: #ffb020;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    color: #1f2433;
+}
+
+section {
+    scroll-margin-top: 80px;
+}
+
+/* Barre de navigation */
+.navbar {
+    background: rgba(11, 31, 77, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+}
+</style>
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-cpu-fill text-warning me-2"></i>Département Informatique</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto gap-lg-2">
+                    <li class="nav-item"><a class="nav-link active" href="#accueil">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#apropos">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#formations">Formations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#actualites">Actualités</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-accent ms-lg-3 mt-2 mt-lg-0">Nous contacter</a>
+            </div>
+        </div>
+    </nav>
+
+    <div style="position:fixed;bottom:12px;right:12px;z-index:2000" class="btn-group shadow">
+        <a class="btn btn-dark btn-sm" href="etape-02.html">◀</a>
+        <a class="btn btn-warning btn-sm fw-bold" href="demo.html">Étape 3 · Barre de navigation</a>
+        <a class="btn btn-dark btn-sm" href="etape-04.html">▶</a>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

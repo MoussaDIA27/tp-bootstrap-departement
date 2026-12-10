@@ -1,0 +1,157 @@
+/* Base */
+:root {
+    --bleu: #1e4fd8;
+    --bleu-fonce: #0b1f4d;
+    --accent: #ffb020;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    color: #1f2433;
+}
+
+section {
+    scroll-margin-top: 80px;
+}
+
+/* Barre de navigation */
+.navbar {
+    background: rgba(11, 31, 77, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+}
+
+/* Accueil */
+.hero {
+    background: linear-gradient(135deg, var(--bleu-fonce) 0%, var(--bleu) 100%);
+    color: #fff;
+    padding: 140px 0 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    right: -120px;
+    top: -120px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.hero .badge {
+    background: rgba(255, 255, 255, 0.15);
+    font-weight: 500;
+}
+
+.hero-visuel {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    font-size: 8rem;
+    line-height: 1;
+}
+
+.btn-accent {
+    background: var(--accent);
+    color: #1f2433;
+    font-weight: 600;
+}
+
+.btn-accent:hover {
+    background: #e89c10;
+    color: #1f2433;
+}
+
+/* Chiffres clés */
+.chiffres {
+    margin-top: -50px;
+    position: relative;
+    z-index: 2;
+}
+
+.chiffre {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--bleu);
+}
+
+/* À propos */
+.sur-titre {
+    color: var(--bleu);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+}
+
+.photo-apropos {
+    border-radius: 20px;
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.15);
+}
+
+/* Formations */
+.card {
+    border: none;
+    border-radius: 16px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 2rem rgba(30, 79, 216, 0.15) !important;
+}
+
+.icone {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+/* Actualités */
+.date {
+    background: var(--bleu);
+    color: #fff;
+    border-radius: 12px;
+    min-width: 64px;
+    text-align: center;
+    padding: 8px;
+    line-height: 1.1;
+}
+
+/* Contact */
+.contact-info {
+    background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu));
+    color: #fff;
+    border-radius: 16px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+}
+
+/* Pied de page */
+footer {
+    background: var(--bleu-fonce);
+}
+
+footer a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #fff;
+}
